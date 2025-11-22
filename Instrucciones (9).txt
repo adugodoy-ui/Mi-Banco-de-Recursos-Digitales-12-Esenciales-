@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositorio de Herramientas Digitales para la Práctica Educativa</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Tailwind para un estilo de "Nota" (Evernote) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'note-primary': '#333333', // Color principal de texto
+                        'note-highlight': '#48C07A', // Verde Evernote para IA/énfasis
+                        'note-bg': '#F6F6F4', // Fondo de nota (ligeramente blanco/gris)
+                        'card-bg': 'white', // Fondo de tarjeta blanco puro
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para el efecto de tarjeta, simulando un documento plano */
+        .tool-card {
+            transition: box-shadow 0.2s ease-in-out;
+            cursor: pointer;
+            border-left: 3px solid transparent; /* Borde vertical para diferenciar */
+            border-radius: 4px; 
+            border-top: 1px solid #e0e0e0; /* Separador sutil superior */
+        }
+        .tool-card:hover {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Sombra muy sutil */
+        }
+        /* Colores de borde para categorías (IA vs Digital) */
+        .ia-tool {
+            border-left-color: #48C07A; /* Verde Evernote para IA */
+        }
+        .digital-tool {
+            border-left-color: #999999; /* Gris sutil para Digital */
+        }
+
+        /* Estilo para los botones de filtro */
+        .filter-button {
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+            color: #333333;
+            background-color: white;
+            transition: background-color 0.2s;
+        }
+        .filter-button.active {
+            background-color: #48C07A;
+            color: white;
+            border-color: #48C07A;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-200 font-sans p-4 sm:p-8">
+
+    <div class="max-w-4xl mx-auto bg-card-bg shadow-xl p-6 sm:p-10 rounded-lg">
+        <header class="mb-8 border-b border-gray-300 pb-4">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-note-primary mb-1">📋 Mi Banco de Recursos Digitales (12 Esenciales)</h1>
+            <p class="text-gray-500 text-lg">Colección organizada de herramientas esenciales para la práctica docente.</p>
+        </header>
+
+        <!-- Controles de Filtrado (simulando etiquetas de nota) -->
+        <div id="filter-controls" class="mb-8 p-3 bg-note-bg rounded-md flex flex-wrap justify-start gap-2 border border-gray-300">
+            <span class="text-sm font-semibold text-gray-500 mr-2">Filtrar por Etiqueta:</span>
+            <button data-filter="all" class="filter-button active py-1.5 px-3 text-sm font-medium hover:bg-note-highlight hover:text-white">Todo</button>
+            <button data-filter="generacion-ia" class="filter-button py-1.5 px-3 text-sm font-medium">Generación de Contenido (IA)</button>
+            <button data-filter="productividad" class="filter-button py-1.5 px-3 text-sm font-medium">Productividad</button>
+            <button data-filter="evaluacion" class="filter-button py-1.5 px-3 text-sm font-medium">Evaluación</button>
+            <button data-filter="visual" class="filter-button py-1.5 px-3 text-sm font-medium">Diseño Visual</button>
+            <button data-filter="investigacion" class="filter-button py-1.5 px-3 text-sm font-medium">Investigación</button>
+        </div>
+
+        <!-- Contenedor de Tarjetas (Repositorio) -->
+        <div id="repository-container" class="grid grid-cols-1 gap-4">
+
+            <!-- 1. IA: Generación de Texto -->
+            <div data-category="generacion-ia" data-type="IA" class="tool-card ia-tool bg-card-bg p-5 shadow-sm">
+                <h2 class="text-xl font-bold text-note-primary mb-1">1. Gemini / ChatGPT</h2>
+                <span class="text-xs font-semibold inline-block py-0.5 px-2 rounded bg-note-highlight text-white">Generación de Contenido (IA)</span>
+                <p class="text-sm text-gray-700 mt-2 mb-3">Generador de texto avanzado para *brainstorming*, borradores de contenido, resúmenes y traducción compleja.</p>
+                <p class="text-xs font-semibold text-note-primary">Importancia:</p>
+                <ul class="list-disc list-inside text-xs text-gray-600 ml-4">
+                    <li>Acelera la fase de conceptualización y permite al docente enfocarse en la curaduría y el juicio ético.</li>
+                </ul>
+                <a href="https://gemini.google.com/" target="_blank" class="mt-3 inline-block text-note-highlight hover:underline font-medium text-sm">Acceder al Enlace &rarr;</a>
+            </div>
+
+            <!-- 2. IA: Búsqueda y Fuentes -->
+            <div data-category="investigacion" data-type="IA" class="tool-card ia-tool bg-card-bg p-5 shadow-sm">
+                <h2 class="text-xl font-bold text-note-primary mb-1">2. Perplexity AI</h2>
+                <span class="text-xs font-semibold inline-block py-0.5 px-2 rounded bg-note-highlight text-white">Investigación y Análisis (IA)</span>
+                <p class="text-sm text-gray-700 mt-2 mb-3">Motor de respuesta y búsqueda que cita sus fuentes web directamente para verificación y contraste.</p>
+                <p class="text-xs font-semibold text-note-primary">Importancia:</p>
+                <ul class="list-disc list-inside text-xs text-gray-600 ml-4">
+                    <li>Combate la desinformación al obligar a la verificación de fuentes, clave para el **pensamiento crítico**.</li>
+                </ul>
+                <a href="https://www.perplexity.ai/" target="_blank" class="mt-3 inline-block text-note-highlight hover:underline font-medium text-sm">Acceder al Enlace &rarr;</a>
+            </div>
+            
+            <!-- 3. IA: Traducción -->
+            <div data-category="generacion-ia" data-type="IA" class="tool-card ia-tool bg-card-bg p-5 shadow-sm">
+                <h2 class="text-xl font-bold text-note-primary mb-1">3. DeepL</h2>
+                <span class="text-xs font-semibold inline-block py-0.5 px-2 rounded bg-note-highlight text-white">Generación de Contenido (IA)</span>
+                <p class="text-sm text-gray-700 mt-2 mb-3">Traductor basado en redes neuronales que ofrece traducciones más naturales y contextuales.</p>
+                <p class="text-xs font-semibold text-note-primary">Importancia:</p>
+                <ul class="list-disc list-inside text-xs text-gray-600 ml-4">
+                    <li>Mejora la **accesibilidad** a la información y fomenta el conocimiento **transdisciplinar**.</li>
+                </ul>
+                <a href="https://www.deepl.com/" target="_blank" class="mt-3 inline-block text-note-highlight hover:underline font-medium text-sm">Acceder al Enlace &rarr;</a>
+            </div>
+
+            <!-- 4. Digital: Diseño Visual -->
+            <div data-category="visual" data-type="Digital" class="tool-card digital-tool bg-card-bg p-5 shadow-sm">
+                <h2 class="text-xl font-bold text-note-primary mb-1">4. Canva</h2>
+                <span class="text-xs font-semibold inline-block py-0.5 px-2 rounded bg-gray-200 text-gray-700">Diseño Digital</span>
+                <p class="text-sm text-gray-700 mt-2 mb-3">Plataforma de diseño gráfico simplificada para crear infografías, presentaciones y material de comunicación profesional.</p>
+                <p class="text-xs font-semibold text-note-primary">Importancia:</p>
+                <ul class="list-disc list-inside text-xs text-gray-600 ml-4">
+                    <li>Transforma datos e ideas complejos en formatos visuales atractivos, potenciando la **Creatividad Humanística**.</li>
+                </ul>
+                <a href="https://www.canva.com/" target="_blank" class="mt-3 inline-block text-note-primary hover:underline font-medium text-sm">Acceder al Enlace &rarr;</a>
+            </div>
+
+            <!-- 5. Digital: Comunicación Asincrónica -->
+            <div data-category="visual" data-type="Digital" class="tool-card digital-tool bg-card-bg p-5 shadow-sm">
+                <h2 class="text-xl font-bold text-note-primary mb-1">5. Loom</h2>
+                <span class="text-xs font-semibold inline-block py-0.5 px-2 rounded bg-gray-200 text-gray-700">Comunicación Visual</span>
+                <p class="text-sm text-gray-700 mt-2 mb-3">Herramienta de grabación de pantalla y cámara para crear videomensajes rápidos y feedback personalizado.</p>
+                <p class="text-xs font-semibold text-note-primary">Importancia:</p>
+                <ul class="list-disc list-inside text-xs text-gray-600 ml-4">
+                    <li>Humaniza la comunicación en línea y facilita el feedback asincrónico.</li>
+                </ul>
+                <a href="https://www.loom.com/" target="_blank" class="mt-3 inline-block text-note-primary hover:underline font-medium text-sm">Acceder al Enlace &rarr;</a>
+            </div>
+            
+            <!-- 6. Digital: Organización y Bases de Datos -->
+            <div data-category="productividad" data-type="Digital" class="tool-card digital-tool bg-card-bg p-5 shadow-sm">
+                <h2 class="text-xl font-bold text-note-primary mb-1">6. Notion</h2>
+                <span class="text-xs font-semibold inline-block py-0.5 px-2 rounded bg-gray-200 text-gray-700">Productividad y Gestión</span>
+                <p class="text-sm text-gray-700 mt-2 mb-3">Espacio de trabajo todo en uno para tomar notas, gestionar proyectos y bases de datos.</p>
+                <p class="text-xs font-semibold text-note-primary">Importancia:</p>
+                <ul class="list-disc list-inside text-xs text-gray-600 ml-4">
+                    <li>Impulsa la **Eficiencia y Accesibilidad** de la información personal y de proyectos.</li>
+                </ul>
+                <a href="https://www.notion.so/" target="_blank" class="mt-3 inline-block text-note-primary hover:underline font-medium text-sm">Acceder al Enlace &rarr;</a>
+            </div>
+
+            <!-- 7. Digital: Colaboración en Tiempo Real -->
+            <div data-category="productividad" data-type="Digital" class="tool-card digital-tool bg-card-bg p-5 shadow-sm">
+                <h2 class="text-xl font-bold text-note-primary mb-1">7. Miro</h2>
+                <span class="text-xs font-semibold inline-block py-0.5 px-2 rounded bg-gray-200 text-gray-700">Colaboración y Conceptualización</span>
+                <p class="text-sm text-gray-700 mt-2 mb-3">Pizarra blanca digital para la colaboración en tiempo real, *mind mapping* y diagramas de flujo.</p>
+                <p class="text-xs font-semibold text-note-primary">Importancia:</p>
+                <ul class="list-disc list-inside text-xs text-gray-600 ml-4">
+                    <li>Fomenta el **Pensamiento Crítico** al facilitar la visualización de relaciones complejas.</li>
+                </ul>
+                <a href="https://miro.com/" target="_blank" class="mt-3 inline-block text-note-primary hover:underline font-medium text-sm">Acceder al Enlace &rarr;</a>
+            </div>
+
+            <!-- 8. Digital: Co-edición y Almacenamiento -->
+            <div data-category="productividad" data-type="Digital" class="tool-card digital-tool bg-card-bg p-5 shadow-sm">
+                <h2 class="text-xl font-bold text-note-primary mb-1">8. Google Drive / Docs</h2>
+                <span class="text-xs font-semibold inline-block py-0.5 px-2 rounded bg-gray-200 text-gray-700">Colaboración en Documentos</span>
+                <p class="text-sm text-gray-700 mt-2 mb-3">Suite de productividad esencial para la edición colaborativa de documentos de trabajo.</p>
+                <p class="text-xs font-semibold text-note-primary">Importancia:</p>
+                <ul class="list-disc list-inside text-xs text-gray-600 ml-4">
+                    <li>Base de la **Eficiencia y Accesibilidad** en el trabajo cooperativo.</li>
+                </ul>
+                <a href="https://www.google.com/intl/es_es/drive/" target="_blank" class="mt-3 inline-block text-note-primary hover:underline font-medium text-sm">Acceder al Enlace &rarr;</a>
+            </div>
+            
+            <!-- 9. Digital: Gestión de Aprendizaje (LMS) -->
+            <div data-category="productividad" data-type="Digital" class="tool-card digital-tool bg-card-bg p-5 shadow-sm">
+                <h2 class="text-xl font-bold text-note-primary mb-1">9. Google Classroom / Moodle</h2>
+                <span class="text-xs font-semibold inline-block py-0.5 px-2 rounded bg-gray-200 text-gray-700">Gestión de Aprendizaje (LMS)</span>
+                <p class="text-sm text-gray-700 mt-2 mb-3">Sistemas de Gestión del Aprendizaje (LMS) para organizar contenidos, tareas y calificaciones en un entorno virtual.</p>
+                <p class="text-xs font-semibold text-note-primary">Importancia:</p>
+                <ul class="list-disc list-inside text-xs text-gray-600 ml-4">
+                    <li>Estructura el ambiente educativo y facilita la **accesibilidad** y la gestión de la carga académica.</li>
+                </ul>
+                <a href="https://classroom.google.com/" target="_blank" class="mt-3 inline-block text-note-primary hover:underline font-medium text-sm">Acceder al Enlace &rarr;</a>
+            </div>
+
+            <!-- 10. Digital: Evaluación Formativa (Gamificada) -->
+            <div data-category="evaluacion" data-type="Digital" class="tool-card digital-tool bg-card-bg p-5 shadow-sm">
+                <h2 class="text-xl font-bold text-note-primary mb-1">10. Quizizz</h2>
+                <span class="text-xs font-semibold inline-block py-0.5 px-2 rounded bg-gray-200 text-gray-700">Evaluación Formativa</span>
+                <p class="text-sm text-gray-700 mt-2 mb-3">Plataforma de gamificación para crear cuestionarios y evaluaciones formativas con retroalimentación inmediata.</p>
+                <p class="text-xs font-semibold text-note-primary">Importancia:</p>
+                <ul class="list-disc list-inside text-xs text-gray-600 ml-4">
+                    <li>Facilita la **Personalización del Aprendizaje** al identificar lagunas de conocimiento de forma rápida.</li>
+                </ul>
+                <a href="https://quizizz.com/" target="_blank" class="mt-3 inline-block text-note-primary hover:underline font-medium text-sm">Acceder al Enlace &rarr;</a>
+            </div>
+
+            <!-- 11. Digital: Gamificación -->
+            <div data-category="evaluacion" data-type="Digital" class="tool-card digital-tool bg-card-bg p-5 shadow-sm">
+                <h2 class="text-xl font-bold text-note-primary mb-1">11. Kahoot!</h2>
+                <span class="text-xs font-semibold inline-block py-0.5 px-2 rounded bg-gray-200 text-gray-700">Gamificación y Motivación</span>
+                <p class="text-sm text-gray-700 mt-2 mb-3">Herramienta para crear juegos de preguntas y respuestas en tiempo real, fomentando la participación y el compromiso.</p>
+                <p class="text-xs font-semibold text-note-primary">Importancia:</p>
+                <ul class="list-disc list-inside text-xs text-gray-600 ml-4">
+                    <li>Convierte la evaluación en una actividad lúdica, aumentando la retención y la motivación del grupo.</li>
+                </ul>
+                <a href="https://kahoot.com/" target="_blank" class="mt-3 inline-block text-note-primary hover:underline font-medium text-sm">Acceder al Enlace &rarr;</a>
+            </div>
+            
+            <!-- 12. Digital: Creación de Audio -->
+            <div data-category="investigacion" data-type="Digital" class="tool-card digital-tool bg-card-bg p-5 shadow-sm">
+                <h2 class="text-xl font-bold text-note-primary mb-1">12. Audacity</h2>
+                <span class="text-xs font-semibold inline-block py-0.5 px-2 rounded bg-gray-200 text-gray-700">Edición de Audio (Podcast)</span>
+                <p class="text-sm text-gray-700 mt-2 mb-3">Software gratuito de código abierto para la grabación y edición de audio, ideal para crear podcasts educativos o entrevistas.</p>
+                <p class="text-xs font-semibold text-note-primary">Importancia:</p>
+                <ul class="list-disc list-inside text-xs text-gray-600 ml-4">
+                    <li>Desarrolla habilidades de comunicación oral y producción multimedia.</li>
+                </ul>
+                <a href="https://www.audacityteam.org/" target="_blank" class="mt-3 inline-block text-note-primary hover:underline font-medium text-sm">Acceder al Enlace &rarr;</a>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-button');
+        const toolCards = document.querySelectorAll('.tool-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.dataset.filter;
+
+                // Actualizar el estado activo de los botones
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                // Filtrar las tarjetas
+                toolCards.forEach(card => {
+                    const cardCategory = card.dataset.category;
+                    
+                    if (filter === 'all' || cardCategory === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
